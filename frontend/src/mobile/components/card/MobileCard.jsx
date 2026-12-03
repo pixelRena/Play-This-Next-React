@@ -191,7 +191,7 @@ const MobileCard = () => {
                   created_at,
                 }) => (
                   <div className="d-flex flex-row mt-4 gap-4" key={name}>
-                    <div className="card-game-cover">
+                    <div className="card-game-cover align-self-start flex-shrink-0">
                       <div
                         role="img"
                         aria-label={`${name + " Image Cover"}`}
