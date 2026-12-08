@@ -195,31 +195,50 @@ body .dropdown-menu:not(.dropdown-menu-mobile) {
   }
 }
 
+// Two rows of text that run along the edge between the blue and black halves.
+// The body gradient is -20deg, which puts that edge 70deg from horizontal and
+// through the middle of the screen. The rows are centered on the screen and
+// wider than any diagonal (150vmax), so they cover the whole edge at any size.
 .scrolling-text-wrapper {
   pointer-events: none;
-  position: absolute;
-  top: -710px;
-  left: 520px;
-  transform: rotate(-70deg) translate(-50%, -50%);
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 150vmax;
   white-space: nowrap;
   overflow: hidden;
-  width: 90%;
   z-index: -1;
+  // translateY puts this row on one side of the edge and the reverse row on
+  // the other side. A smaller percentage moves both rows closer to the edge.
+  transform: translate(-50%, -50%) rotate(-70deg) translateY(-35%);
 
   &.reverse {
-    bottom: -70px;
-    top: unset;
-    right: 285px;
-    left: unset;
-    transform: rotate(110deg) translate(-50%, -50%);
+    transform: translate(-50%, -50%) rotate(110deg) translateY(-35%);
   }
 
   .scrolling-text {
-    display: inline-block;
+    display: flex;
+    width: max-content;
     color: rgba(248, 241, 239, 30%);
-    font-size: 9rem;
+    // 9rem on a normal desktop, smaller as the window shrinks so the rows keep
+    // the same proportions and don't crowd or run off a small screen
+    font-size: min(9rem, 16vmin);
     font-weight: 500;
     animation: scroll-diagonal 50s linear infinite;
+    will-change: transform;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+
+  .scrolling-text-group {
+    display: flex;
+    flex-shrink: 0;
+
+    span {
+      padding-right: 0.2em;
+    }
   }
 }
 
